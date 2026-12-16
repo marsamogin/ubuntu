@@ -16,6 +16,13 @@ sed -i "s/trocar/$(hostname)/g" /etc/postfix/main.cf
 echo "Habilitar os servicos postfix da maquina"
 systemctl enable postfix
 echo "Ajustar a configuracao do sshd_config"
-sed -i "s/#PubkeyAuthentication yes/PubkeyAuthentication yes/g" /etc/ssh/sshd_config
+sed -i "s/#PubkeyAuthentication no/PubkeyAuthentication yes/g" /etc/ssh/sshd_config
 sed -i "s/#PasswordAuthentication yes/PasswordAuthentication no/g" /etc/ssh/sshd_config
+echo "ssh_pwauth: false" | sudo tee /etc/cloud/cloud.cfg.d/99-disable-ssh-pwauth.cfg
+sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/g' /etc/ssh/sshd_config.d/*.conf
+grep -q "Match Address 143.106.103.39" /etc/ssh/sshd_config || sudo sed -i '$a\
+\
+# Libera senha apenas para o IP do servidor Ansible\
+Match Address 143.106.103.39\
+    PasswordAuthentication yes' /etc/ssh/sshd_config
 echo "Fim do script"
