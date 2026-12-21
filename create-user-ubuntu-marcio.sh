@@ -17,9 +17,3 @@ echo "Definir a SHELL do usuario"
 sudo chsh -s /bin/bash marcio
 echo "Criar senha padrao para marcio"
 passwd marcio
-echo "Criar a chave de acesso de marcio"
-ssh-keygen -b 2048 -C "marcio@dti"
-echo "Concatenar a chave publica de marcio ao arquivo de autorizacao"
-cat marcio@*.pub >> /home/marcio/.ssh/authorized_keys
-echo "Remover a chave publica de marcio"
-rm -rf marcio@*.pub
