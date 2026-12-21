@@ -17,9 +17,3 @@ echo "Definir a SHELL do usuario"
 sudo chsh -s /bin/bash otoniel
 echo "Criar senha padrao para otoniel"
 passwd otoniel
-echo "Criar a chave de acesso de otoniel"
-ssh-keygen -b 2048 -C "otoniel@dti"
-echo "Concatenar a chave publica de otoniel ao arquivo de autorizacao"
-cat otoniel@*.pub >> /home/otoniel/.ssh/authorized_keys
-echo "Remover a chave publica de otoniel"
-rm -rf otoniel@*.pub
