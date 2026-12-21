@@ -17,9 +17,3 @@ echo "Definir a SHELL do usuario"
 sudo chsh -s /bin/bash keite
 echo "Criar senha padrao para keite"
 passwd keite
-echo "Criar a chave de acesso de keite"
-ssh-keygen -b 2048 -C "keite@dti"
-echo "Concatenar a chave publica de keite ao arquivo de autorizacao"
-cat keite@*.pub >> /home/keite/.ssh/authorized_keys
-echo "Remover a chave publica de keite"
-rm -rf keite@*.pub
