@@ -19,9 +19,4 @@ echo "Configurar acesso usuario danfeijo"
 echo "Configurar acesso usuario dti"
 ./create-user-ubuntu-dti.sh
 ##########################################
-# Capturar o nome da maquina
-hostname=$(hostname)
-echo "Copiar as chaves privadas para a maquina Linux auxiliar"
-scp *@$hostname marcio@143.106.108.5:/tmp
-rm -rf *@$hostname
 ./config-ubuntu.sh
